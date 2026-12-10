@@ -48,21 +48,25 @@ document.addEventListener('DOMContentLoaded', function () {
     return msg === '';
   }
 
+  // Every validated field gets a permanent message slot, so showing/hiding an error never moves
+  // the layout (a shift between mousedown and mouseup used to swallow the click on "Submit").
+  document.querySelectorAll('form[data-validate] .field').forEach(function (field) {
+    var input = field.querySelector('input, select');
+    if (!input || input.type === 'radio') { return; }
+    var box = document.createElement('span');
+    box.className = 'error-msg';
+    box.id = (input.id || input.name) + '-error';
+    box.setAttribute('aria-live', 'polite');
+    field.appendChild(box);
+    input.setAttribute('aria-describedby', box.id);
+  });
+
   function showError(el, msg) {
     var field = el.closest('.field');
-    if (!field) { return; }
-    var box = field.querySelector('.error-msg');
-    if (msg) {
-      if (!box) {
-        box = document.createElement('span');
-        box.className = 'error-msg';
-        field.appendChild(box);
-      }
-      box.textContent = msg;
-      field.classList.add('has-error');
-    } else {
-      if (box) { box.remove(); }
-      field.classList.remove('has-error');
-    }
+    var box = field && field.querySelector('.error-msg');
+    if (!box) { return; }
+    box.textContent = msg;
+    field.classList.toggle('has-error', msg !== '');
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
   }
 });
