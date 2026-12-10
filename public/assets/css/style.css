@@ -52,7 +52,7 @@ input[type=text], input[type=email], input[type=password], input[type=number], i
 }
 input:focus, select:focus, button:focus-visible, a:focus-visible { outline: 3px solid #5eead4; outline-offset: 1px; }
 .field.has-error input { border-color: var(--danger); }
-.error-msg { color: var(--danger); font-size: .85rem; display: block; margin-top: .25rem; }
+.error-msg { color: var(--danger); font-size: .85rem; display: block; min-height: 1.3rem; margin-top: .2rem; }
 .radio { display: inline-flex; align-items: center; gap: .35rem; margin-right: 1rem; font-weight: 400 !important; }
 
 .btn { display: inline-block; background: var(--primary); color: #fff; border: 0; border-radius: 8px; padding: .6rem 1.1rem; text-decoration: none; cursor: pointer; font-weight: 600; }
