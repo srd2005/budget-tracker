@@ -5,8 +5,8 @@ def rd(p): return open(os.path.join(R, p), encoding="utf-8").read()
 svg = lambda n: rd(f"docs/wireframes/{n}.svg")
 img = lambda n: f'<img src="file://{R}/docs/screens/{n}.png">'
 
-M = {"A": "Mohammed Al Kashram", "B": "Saif Salih Al Sahli", "C": "Mohammed Ateeq Al Ramali"}
-AREA = {"A": "Backend &amp; Authentication", "B": "Transactions CRUD, Dashboard &amp; QA", "C": "Frontend &amp; UX"}
+M = {"A": "Saif Salih Al Sahli (id202304091)", "B": "Mohammed Ateeq Al Ramali (id202304064)"}
+AREA = {"A": "Backend &amp; Logic: core, authentication, transactions, categories, dashboard, database", "B": "Frontend, UX &amp; QA: wireframes, views, CSS, JavaScript validation, tests, Lighthouse"}
 
 # ---- test data
 tests = json.load(open(os.path.join(R, "tests/results.json")))
@@ -65,10 +65,10 @@ arch = """<svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/
 <g stroke="#334155" fill="none" marker-end="url(#a)"><path d="M90 74H116"/><path d="M222 74H248"/><path d="M336 74H362"/><path d="M336 66L362 30"/><path d="M336 82L362 118"/><path d="M494 28L540 66"/><path d="M494 120L540 82"/></g>
 </svg>"""
 
-sched = [("Analyze &amp; plan: requirements, architecture, task split", "A, B, C", "Day 1"), ("Wireframes (7 screens), design tokens", "C", "Day 1–2"),
-         ("Core: router, DB layer, CSRF, schema, auth", "A", "Day 2–3"), ("UI: layout, responsive CSS, JS validation", "C", "Day 2–3"),
-         ("Transactions CRUD, categories &amp; limits, dashboard", "B", "Day 3–4"), ("Automated + browser tests, bug fixes", "B", "Day 4–5"),
-         ("Lighthouse before / improvements / after", "B, C", "Day 5"), ("README, report PDF, demo rehearsal", "A, B, C", "Day 6")]
+sched = [("Analyze &amp; plan: requirements, architecture, task split", "A, B", "Day 1"), ("Wireframes (7 screens), design tokens", "B", "Day 1–2"),
+         ("Core: router, DB layer, CSRF, schema, auth", "A", "Day 2–3"), ("UI: layout, responsive CSS, JS validation", "B", "Day 2–3"),
+         ("Transactions CRUD, categories &amp; limits, dashboard", "A", "Day 3–4"), ("Automated + browser tests, bug fixes", "B", "Day 4–5"),
+         ("Lighthouse before / improvements / after", "B", "Day 5"), ("README, report PDF, demo rehearsal", "A, B", "Day 6")]
 sched_rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td class='ok'>Done</td></tr>" for a, b, c in sched)
 
 HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
@@ -78,7 +78,7 @@ HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style>
  <h1>Budget Tracker</h1>
  <p style="font-size:13pt;margin-bottom:22px">Personal budget and expense tracker &mdash; Option 2 (Banking)</p>
  <table style="width:75%"><tr><th>Team member</th><th>Area (assigned by random draw)</th></tr>
- <tr><td>{M['A']}</td><td>{AREA['A']}</td></tr><tr><td>{M['B']}</td><td>{AREA['B']}</td></tr><tr><td>{M['C']}</td><td>{AREA['C']}</td></tr></table>
+ <tr><td>{M['A']}</td><td>{AREA['A']}</td></tr><tr><td>{M['B']}</td><td>{AREA['B']}</td></tr></table>
  <p class="muted" style="margin-top:24px">Stack: PHP 8 (MVC, PDO) &middot; MySQL / MariaDB &middot; HTML5, CSS3, JavaScript &middot; Git &middot; Lighthouse<br>
  Contents: 1 Analyze &amp; plan &middot; 2 Wireframes &middot; 3 Application as built &middot; 4 Test report &middot; 5 Lighthouse audit &middot; 6 Teamwork records</p>
 </section>
@@ -95,10 +95,10 @@ HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style>
  <ul class="small"><li><b>NFR1</b> Responsive layout (phone &rarr; desktop).</li><li><b>NFR2</b> Security: prepared statements (SQL injection), output escaping (XSS), CSRF tokens, password_hash.</li>
  <li><b>NFR3</b> Lighthouse 90+ in all four categories.</li><li><b>NFR4</b> Runs on XAMPP (PHP + MySQL) with a one-file database script.</li><li><b>NFR5</b> Maintainable MVC code; work done on Git feature branches.</li></ul></div></div>
  <h3>Architecture: MVC (justification)</h3>{arch}
- <p class="small"><b>Why MVC:</b> it separates SQL (Models), request handling (Controllers) and HTML (Views), so three people can work in parallel on different folders with few merge conflicts, and every layer can be explained and tested alone. A heavier framework was rejected because the course needs students to understand every layer. Data model: <i>users</i> 1&mdash;N <i>categories</i>, <i>users</i> 1&mdash;N <i>transactions</i>, <i>categories</i> 1&mdash;N <i>transactions</i> (category deleted &rarr; transaction kept as &ldquo;Uncategorized&rdquo;).</p>
+ <p class="small"><b>Why MVC:</b> it separates SQL (Models), request handling (Controllers) and HTML (Views), so two people can work in parallel on different folders with few merge conflicts, and every layer can be explained and tested alone. A heavier framework was rejected because the course needs students to understand every layer. Data model: <i>users</i> 1&mdash;N <i>categories</i>, <i>users</i> 1&mdash;N <i>transactions</i>, <i>categories</i> 1&mdash;N <i>transactions</i> (category deleted &rarr; transaction kept as &ldquo;Uncategorized&rdquo;).</p>
  <h3>Task split and schedule</h3>
  <table class="small"><tr><th>Phase</th><th>Owner</th><th>When</th><th>Status</th></tr>{sched_rows}</table>
- <p class="small"><b>Task split (random draw):</b> {M['A']} &rarr; {AREA['A']}; {M['B']} &rarr; {AREA['B']}; {M['C']} &rarr; {AREA['C']}. <b>Risks:</b> merge conflicts (separate folders + short-lived branches), CSRF/XSS mistakes (shared helpers e() and csrf_field()), unstable demo (seed script with demo data).</p>
+ <p class="small"><b>Task split (random draw):</b> {M['A']} &rarr; {AREA['A']}; {M['B']} &rarr; {AREA['B']}. <b>Risks:</b> merge conflicts (separate folders + short-lived branches), CSRF/XSS mistakes (shared helpers e() and csrf_field()), unstable demo (seed script with demo data).</p>
 </section>
 
 <section>
@@ -152,9 +152,9 @@ HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style>
  <h2>6. Teamwork records</h2>
  <h3>Contribution table</h3>
  <table><tr><th>Member</th><th>Area (random draw)</th><th>Main files</th><th>Branches</th><th>Contribution % (team to confirm)</th></tr>
- <tr><td>{M['A']}</td><td>{AREA['A']}</td><td>app/Core, AuthController, User model, schema.sql</td><td>feature/core-and-auth</td><td>&nbsp;</td></tr>
- <tr><td>{M['B']}</td><td>{AREA['B']}</td><td>Transaction/Category/Dashboard controllers &amp; models, tests, Lighthouse</td><td>feature/transactions-dashboard, test/automated-tests, fix/validation-layout-shift</td><td>&nbsp;</td></tr>
- <tr><td>{M['C']}</td><td>{AREA['C']}</td><td>Views, CSS, JavaScript validation, wireframes</td><td>feature/ui-and-validation, perf/seo-favicon-defer, a11y/contrast-and-touch-targets</td><td>&nbsp;</td></tr></table>
+ <tr><td>{M['A']}</td><td>Backend &amp; Logic</td><td>app/Core, Auth/Transaction/Category/Dashboard controllers, all models, schema.sql, seed.php</td><td>feature/core-and-auth, feature/transactions-dashboard</td><td>&nbsp;</td></tr>
+ <tr><td>{M['B']}</td><td>Frontend, UX &amp; QA</td><td>Views, CSS, JavaScript validation, wireframes, tests, Lighthouse, report</td><td>feature/ui-and-validation, test/automated-tests, perf/seo-favicon-defer, a11y/contrast-and-touch-targets, fix/validation-layout-shift, docs/readme-report-wireframes</td><td>&nbsp;</td></tr>
+ </table>
  <p class="small muted">Branch ownership above is the plan from the random draw. Before submitting, each member must check their own row and adjust it to what they really did (Git history: <code>git shortlog -sn --all</code>).</p>
  <h3>Meeting log <span class="muted small">(fill in with the real meetings; suggested agenda in the last column)</span></h3>
  <table><tr><th style="width:24px">#</th><th style="width:62px">Date</th><th style="width:100px">Attendees</th><th>Decisions</th><th>Action items / owner</th><th style="width:120px">Suggested agenda</th></tr>
@@ -165,10 +165,9 @@ HTML = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style>
  <h3>Demo (10 minutes) &mdash; who explains what</h3>
  <table class="small"><tr><th>Minutes</th><th>Presenter</th><th>Content</th></tr>
  <tr><td>0&ndash;1</td><td>{M['A']}</td><td>Project goal, MVC architecture diagram, repository structure</td></tr>
- <tr><td>1&ndash;4</td><td>{M['A']}</td><td>Database schema, router, login/register, password hashing, CSRF, sessions</td></tr>
- <tr><td>4&ndash;7</td><td>{M['B']}</td><td>Live demo of CRUD, filters, category limits, dashboard SQL; automated tests</td></tr>
- <tr><td>7&ndash;9.5</td><td>{M['C']}</td><td>Wireframes vs final UI, responsive layout, JavaScript validation, Lighthouse before/after</td></tr>
- <tr><td>9.5&ndash;10</td><td>All</td><td>Git branches, lessons learned</td></tr></table>
+ <tr><td>1&ndash;5</td><td>{M['A']}</td><td>Database schema, router, login/register, password hashing, CSRF; live CRUD, filters, category limits; dashboard SQL</td></tr>
+ <tr><td>5&ndash;9</td><td>{M['B']}</td><td>Wireframes vs final UI, responsive layout, JavaScript validation, 16+4 tests, Lighthouse before/after</td></tr>
+ <tr><td>9&ndash;10</td><td>Both</td><td>Git branches and pull requests, lessons learned</td></tr></table>
 </section>
 </body></html>"""
 out = os.path.join(D, "build"); os.makedirs(out, exist_ok=True)
