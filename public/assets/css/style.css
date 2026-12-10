@@ -4,7 +4,7 @@
   --primary-dark: #115e59;
   --bg: #f4f7f6;
   --text: #1f2937;
-  --muted: #999999;
+  --muted: #5b6b68;
   --border: #d9e1df;
   --danger: #dc2626;
   --ok: #16a34a;
@@ -30,9 +30,10 @@ h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
 }
 .brand { color: #fff; font-weight: 700; font-size: 1.2rem; text-decoration: none; }
 #mainNav { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
-#mainNav a { color: #fff; text-decoration: none; }
+#mainNav a { color: #fff; text-decoration: none; display: inline-block; padding: .65rem .25rem; min-height: 44px; }
+#mainNav .link-btn { min-height: 44px; padding: .65rem .25rem; }
 #mainNav a:hover { text-decoration: underline; }
-.nav-toggle { display: none; background: transparent; color: #fff; border: 1px solid #fff; border-radius: 6px; padding: .35rem .75rem; font-size: 1rem; }
+.nav-toggle { display: none; background: transparent; color: #fff; border: 1px solid #fff; border-radius: 6px; padding: .6rem 1rem; min-height: 44px; font-size: 1rem; }
 
 .container { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
 .footer { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: .85rem; }
@@ -58,7 +59,7 @@ input:focus, select:focus, button:focus-visible, a:focus-visible { outline: 3px 
 .btn:hover { background: var(--primary-dark); }
 .btn-secondary { background: #e5ecea; color: var(--text); }
 .btn-secondary:hover { background: #d3dedb; }
-.btn-sm { padding: .35rem .7rem; }
+.btn-sm { padding: .55rem .9rem; }
 .link-btn { background: none; border: 0; color: #fff; cursor: pointer; padding: 0; text-decoration: underline; }
 .link-btn.danger { color: var(--danger); }
 .inline { display: inline; }
@@ -101,7 +102,7 @@ th, td { padding: .7rem .9rem; text-align: left; border-bottom: 1px solid var(--
 th { background: #eef3f2; font-size: .85rem; }
 .num { text-align: right; white-space: nowrap; }
 .actions { white-space: nowrap; }
-.actions a { margin-right: .6rem; }
+.actions a, .actions .link-btn { display: inline-block; padding: .6rem .4rem; min-height: 44px; margin-right: .4rem; }
 
 @media (max-width: 720px) {
   .stats, .grid-2 { grid-template-columns: 1fr; }
