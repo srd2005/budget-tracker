@@ -4,7 +4,7 @@ Personal budget and expense tracker — group project for *Web Application Devel
 Users register, log in, record income and expenses, group them into categories, set optional monthly limits and see a monthly dashboard.
 
 **Stack:** PHP 8 (own small MVC, PDO) · MySQL / MariaDB · HTML5 / CSS3 / JavaScript (no frameworks)
-**Team:** Mohammed Al Kashram · Saif Salih Al Sahli · Mohammed Ateeq Al Ramali
+**Team:** Saif Salih Al Sahli (id202304091) · Mohammed Ateeq Al Ramali (id202304064)
 
 ## Features
 - Register / log in / log out (password hashing, session regeneration, CSRF protection on every POST)

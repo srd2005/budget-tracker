@@ -6,7 +6,7 @@ git remote add origin https://github.com/<your-account>/budget-tracker.git
 git push -u origin main --all        # pushes main and every branch
 ```
 On GitHub: **Settings → Branches → Add rule** for `main` → tick *Require a pull request before merging* and *Require approvals (1)*.
-Add the other two members under **Settings → Collaborators**.
+Add the other member under **Settings → Collaborators**.
 
 ## Every change from now on
 ```bash
